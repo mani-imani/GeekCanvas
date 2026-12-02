@@ -1,0 +1,1 @@
+const FONTS=[["Vazirmatn", "وزیرمتن", 1], ["Lalezar", "لاله\u200cزار", 0], ["Harmattan", "هارماتان", 1], ["Noto Naskh Arabic", "نسخ", 1], ["Markazi Text", "مرکزی", 1], ["Rakkas", "رکاس", 0], ["Mirza", "میرزا", 1], ["Aref Ruqaa", "رقعه", 1], ["Lemonada", "لمونادا", 1], ["Katibeh", "کتیبه", 0], ["El Messiri", "المسیری", 1], ["Cairo", "کایرو", 1]];

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>GeekCanvas</title>
+<meta name="description" content="نوشتن متن روی هر عکس: با هر ابعادی، با هر فونتی، با خروجی هم‌ابعاد خود عکس. ساده، فارسی و آفلاین.">
+<meta name="theme-color" content="#F4F4F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1217" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="GeekCanvas">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GeekCanvas">
+<meta property="og:description" content="نوشتن متن روی هر عکس: با هر ابعادی، با هر فونتی، با خروجی هم‌ابعاد خود عکس. ساده، فارسی و آفلاین.">
+<meta property="og:image" content="./icons/geekcanvas-icon-512.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./icons/geekcanvas-icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="./icons/geekcanvas-favicon-32.png">
+<link rel="apple-touch-icon" href="./icons/geekcanvas-icon-180.png">
+<link rel="preload" href="./fonts/vazirmatn/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/vazirmatn/Vazirmatn-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./css/geek.css">
+<link rel="stylesheet" href="./css/text-fonts.css">
+<link rel="stylesheet" href="./css/geekcanvas.css">
+<script>
+  // apply the saved theme before first paint to avoid a flash (no saved choice = follow the system)
+  try {
+    var t = localStorage.getItem('gc-theme');
+    if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+  } catch (e) {}
+</script>
+</head>
+<body>
+<a class="gc-skip" href="#panel">پرش به ابزارها</a>
+
+<div class="gc-app">
+  <header class="gc-head">
+    <span class="gc-brand">
+      <span class="gm-mark" style="--gm-mark-size:34px"><svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 24 24"><rect width="24" height="24" rx="5.76" fill="#1F3A5F"/><g transform="translate(12 12) scale(0.62) translate(-10.350 -12.000)"><rect x="3.1" y="5" width="9.6" height="2.4" rx="1.2" fill="#FFFFFF"/><rect x="3.1" y="10.8" width="9.6" height="2.4" rx="1.2" fill="#FFFFFF"/><rect x="3.1" y="16.6" width="5.6" height="2.4" rx="1.2" fill="#FFFFFF"/><rect x="14" y="5" width="3.6" height="14" rx="1" fill="#6FCB97"/></g></svg></span>
+      <span class="gm-wordmark gm-blink" lang="en" dir="ltr">Geek<b>Canvas</b><i class="gm-cursor"></i></span>
+    </span>
+    <div class="gc-head-actions">
+      <span class="gc-saved" id="saved" aria-live="polite"></span>
+      <button class="gm-btn gm-btn--secondary gc-pick" id="bh" type="button"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
+  <path d="M6.002 5.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0"/>
+  <path d="M2.002 1a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2zm12 1a1 1 0 0 1 1 1v6.5l-3.777-1.947a.5.5 0 0 0-.577.093l-3.71 3.71-2.66-1.772a.5.5 0 0 0-.63.062L1.002 12V3a1 1 0 0 1 1-1z"/>
+</svg><span class="gc-pick-long">انتخاب عکس</span><span class="gc-pick-short">عکس</span></button>
+      <button class="gm-btn gm-btn--primary gc-save" id="exp" type="button"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
+  <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5"/>
+  <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708z"/>
+</svg><span>ذخیره‌ی عکس</span></button>
+    </div>
+  </header>
+
+  <main class="gc-main">
+    <section class="gc-stage" aria-label="پیش‌نمایش بوم">
+      <div class="gc-canvas-wrap">
+        <canvas id="cv" tabindex="0" role="img" aria-label="پیش‌نمایش بوم. متن را با کشیدن یا با کلیدهای جهت‌نما جابه‌جا کن."></canvas>
+        <p class="gc-hint" id="hint" aria-hidden="true">متن را بکش و جابه‌جا کن</p>
+      </div>
+    </section>
+
+    <aside class="gc-panel" id="panel" data-open="false" aria-label="ابزارها" tabindex="-1">
+      <div class="gc-panel-bar">
+        <div class="gc-tabs" id="tabs" role="tablist" aria-label="بخش‌های ابزار">
+          <button class="gc-tab" id="tab-btn-text" type="button" role="tab" aria-selected="true" aria-controls="tab-text" data-tab="text">متن</button>
+          <button class="gc-tab" id="tab-btn-style" type="button" role="tab" aria-selected="false" aria-controls="tab-style" data-tab="style" tabindex="-1">ظاهر</button>
+          <button class="gc-tab" id="tab-btn-photo" type="button" role="tab" aria-selected="false" aria-controls="tab-photo" data-tab="photo" tabindex="-1">عکس</button>
+        </div>
+        <button class="gm-btn gm-btn--secondary gc-sheet-toggle" id="sheet-toggle" type="button" aria-expanded="false" aria-controls="panel" aria-label="باز کردن تنظیمات">
+          <span class="gc-sheet-label gc-sheet-label--open">تنظیمات</span>
+          <span class="gc-sheet-label gc-sheet-label--close">بستن</span>
+          <span class="gc-sheet-icon gc-sheet-icon--open"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
+  <path fill-rule="evenodd" d="M7.646 4.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1-.708.708L8 5.707l-5.646 5.647a.5.5 0 0 1-.708-.708z"/>
+</svg></span>
+          <span class="gc-sheet-icon gc-sheet-icon--close"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
+  <path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"/>
+</svg></span>
+        </button>
+      </div>
+
+      <div class="gc-tabpanels">
+        <section class="gc-tabpanel" id="tab-text" role="tabpanel" aria-labelledby="tab-btn-text" data-panel="text">
+          <div class="gc-field">
+            <label class="gc-label" for="tx">متن روی عکس</label>
+            <textarea id="tx" rows="3" placeholder="متنت را اینجا بنویس" spellcheck="false"></textarea>
+          </div>
+
+          <button class="gc-fontpick" id="fontpick" type="button" aria-haspopup="dialog">
+            <span class="gc-fontpick-name">فونت</span>
+            <span class="gc-fontpick-current" id="fontcur">وزیرمتن</span>
+            <span class="gc-fontpick-sample" id="fontsample" aria-hidden="true">سلام</span>
+            <svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
+  <path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"/>
+</svg>
+          </button>
+
+          <div class="gc-field">
+            <span class="gc-label" id="align-lbl">چیدمان</span>
+            <div class="gc-align" role="group" aria-labelledby="align-lbl">
+              <button class="gm-btn gm-btn--secondary gc-ic" data-a="right" type="button" aria-label="راست‌چین" aria-pressed="false"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
+  <path fill-rule="evenodd" d="M6 12.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5m-4-3a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1-.5-.5m4-3a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5m-4-3a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1-.5-.5"/>
+</svg></button>
+              <button class="gm-btn gm-btn--secondary gc-ic" data-a="center" type="button" aria-label="وسط‌چین" aria-pressed="true"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
+  <path fill-rule="evenodd" d="M4 12.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5m-2-3a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1-.5-.5m2-3a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5m-2-3a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1-.5-.5"/>
+</svg></button>
+              <button class="gm-btn gm-btn--secondary gc-ic" data-a="left" type="button" aria-label="چپ‌چین" aria-pressed="false"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
+  <path fill-rule="evenodd" d="M2 12.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5m0-3a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1-.5-.5m0-3a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5m0-3a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1-.5-.5"/>
+</svg></button>
+              <button class="gm-btn gm-btn--secondary gc-bold" id="tb" type="button" aria-pressed="true"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
+  <path d="M8.21 13c2.106 0 3.412-1.087 3.412-2.823 0-1.306-.984-2.283-2.324-2.386v-.055a2.176 2.176 0 0 0 1.852-2.14c0-1.51-1.162-2.46-3.014-2.46H3.843V13zM5.908 4.674h1.696c.963 0 1.517.451 1.517 1.244 0 .834-.629 1.32-1.73 1.32H5.908V4.673zm0 6.788V8.598h1.73c1.217 0 1.88.492 1.88 1.415 0 .943-.643 1.449-1.832 1.449H5.907z"/>
+</svg><span>ضخیم</span></button>
+            </div>
+          </div>
+
+          <div class="gc-field">
+            <div class="gc-field-head"><label for="sz">اندازه‌ی متن</label><output id="sz-out" for="sz"></output></div>
+            <input type="range" id="sz" data-k="size" min="3" max="18" step="1">
+          </div>
+
+          <div class="gc-field">
+            <div class="gc-field-head"><label for="wd">عرض کادر متن</label><output id="wd-out" for="wd"></output></div>
+            <input type="range" id="wd" data-k="width" min="20" max="96" step="1">
+          </div>
+
+          <button class="gm-btn gm-btn--secondary gc-wide" id="center" type="button">وسط بوم برگردان</button>
+          <p class="gc-note">متن را روی بوم بکش؛ با کلیدهای جهت هم جابه‌جا می‌شود. اندازه‌ها با ابعاد بوم مقیاس می‌شوند.</p>
+        </section>
+
+        <section class="gc-tabpanel" id="tab-style" role="tabpanel" aria-labelledby="tab-btn-style" data-panel="style" hidden>
+          <div class="gc-colors">
+            <label class="gc-color"><span>رنگ متن</span><input type="color" id="c1"></label>
+            <label class="gc-color"><span>رنگ پس‌زمینه</span><input type="color" id="c2"></label>
+          </div>
+
+          <div class="gc-toggles">
+            <button class="gc-toggle" id="tg" type="button" aria-pressed="true"><span class="gc-toggle-dot" aria-hidden="true"></span><span>پس‌زمینه‌ی متن</span></button>
+            <button class="gc-toggle" id="ts" type="button" aria-pressed="false"><span class="gc-toggle-dot" aria-hidden="true"></span><span>سایه‌ی متن</span></button>
+          </div>
+
+          <div class="gc-field" id="op-field">
+            <div class="gc-field-head"><label for="op">غلظت پس‌زمینه</label><output id="op-out" for="op"></output></div>
+            <input type="range" id="op" data-k="op" min="0" max="100" step="1">
+          </div>
+
+          <div class="gc-field">
+            <div class="gc-field-head"><label for="rd">گردی گوشه‌ها</label><output id="rd-out" for="rd"></output></div>
+            <input type="range" id="rd" data-k="radius" min="0" max="24" step="1">
+          </div>
+
+          <p class="gc-note">پس‌زمینه با رنگ روشن و متن با رنگ تیره، خواناترین حالت است.</p>
+        </section>
+
+        <section class="gc-tabpanel" id="tab-photo" role="tabpanel" aria-labelledby="tab-btn-photo" data-panel="photo" hidden>
+          <div class="gc-row">
+            <button class="gm-btn gm-btn--primary" id="bi" type="button"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
+  <path d="M6.002 5.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0"/>
+  <path d="M2.002 1a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2zm12 1a1 1 0 0 1 1 1v6.5l-3.777-1.947a.5.5 0 0 0-.577.093l-3.71 3.71-2.66-1.772a.5.5 0 0 0-.63.062L1.002 12V3a1 1 0 0 1 1-1z"/>
+</svg><span>انتخاب عکس</span></button>
+            <button class="gm-btn gm-btn--secondary" id="bs" type="button"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
+  <path fill-rule="evenodd" d="M8 3a5 5 0 1 1-4.546 2.914.5.5 0 0 0-.908-.417A6 6 0 1 0 8 2z"/>
+  <path d="M8 4.466V.534a.25.25 0 0 0-.41-.192L5.23 2.308a.25.25 0 0 0 0 .384l2.36 1.966A.25.25 0 0 0 8 4.466"/>
+</svg><span>تصویر نمونه</span></button>
+          </div>
+
+          <div class="gc-info">
+            <p class="gc-note" id="photo-name">تصویر نمونه</p>
+            <p class="gc-meta" id="photo-size">ابعاد عکس: ۱۶۰۰×۲۰۰۰</p>
+            <p class="gc-meta" id="canvas-size">ابعاد خروجی: ۱۶۰۰×۲۰۰۰</p>
+          </div>
+
+          <button class="gm-btn gm-btn--secondary gc-wide" id="br" type="button" disabled><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
+  <path d="M6.5 1h3a.5.5 0 0 1 .5.5v1H6v-1a.5.5 0 0 1 .5-.5M11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3A1.5 1.5 0 0 0 5 1.5v1H1.5a.5.5 0 0 0 0 1h.538l.853 10.66A2 2 0 0 0 4.885 16h6.23a2 2 0 0 0 1.994-1.84l.853-10.66h.538a.5.5 0 0 0 0-1zm1.958 1-.846 10.58a1 1 0 0 1-.997.92h-6.23a1 1 0 0 1-.997-.92L3.042 3.5zm-7.487 1a.5.5 0 0 1 .528.47l.5 8.5a.5.5 0 0 1-.998.06L5 5.03a.5.5 0 0 1 .47-.53Zm5.058 0a.5.5 0 0 1 .47.53l-.5 8.5a.5.5 0 1 1-.998-.06l.5-8.5a.5.5 0 0 1 .528-.47M8 4.5a.5.5 0 0 1 .5.5v8.5a.5.5 0 0 1-1 0V5a.5.5 0 0 1 .5-.5"/>
+</svg><span>حذف عکس</span></button>
+          <p class="gc-note" id="size-note" hidden></p>
+          <p class="gc-note">خروجی با همان ابعاد و نسبت عکس ذخیره می‌شود؛ عکس‌های بسیار بزرگ فقط تا سقف امن مرورگر کوچک می‌شوند.</p>
+          <p class="gc-note gc-privacy"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
+  <path fill-rule="evenodd" d="M7.21.8C7.69.295 8 0 8 0q.164.544.371 1.038c.812 1.946 2.073 3.35 3.197 4.6C12.878 7.096 14 8.345 14 10a6 6 0 0 1-12 0C2 6.668 5.58 2.517 7.21.8m.413 1.021A31 31 0 0 0 5.794 3.99c-.726.95-1.436 2.008-1.96 3.07C3.304 8.133 3 9.138 3 10a5 5 0 0 0 10 0c0-1.201-.796-2.157-2.181-3.7l-.03-.032C9.75 5.11 8.5 3.72 7.623 1.82z"/>
+  <path fill-rule="evenodd" d="M4.553 7.776c.82-1.641 1.717-2.753 2.093-3.13l.708.708c-.29.29-1.128 1.311-1.907 2.87z"/>
+</svg> عکس فقط در همین مرورگر می‌ماند، با رفرش هم پاک نمی‌شود و جایی بارگذاری نمی‌شود. با «حذف عکس» از مرورگر پاک می‌شود.</p>
+        </section>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="gc-foot">
+    <div class="gm-seg gc-theme" id="th" role="group" aria-label="پوسته">
+      <button type="button" data-t="" aria-pressed="true">سیستم</button>
+      <button type="button" data-t="light" aria-pressed="false">روشن</button>
+      <button type="button" data-t="dark" aria-pressed="false">تیره</button>
+    </div>
+    <span class="gc-version"><bdi>v1.0.0</bdi></span>
+    <a class="gm-sign" href="https://github.com/mani-imani" lang="fa">از گیک‌مانی<i class="gm-cursor"></i></a>
+  </footer>
+</div>
+
+<dialog id="fontdlg" class="gc-dialog gc-fontdlg" aria-labelledby="fontdlg-title">
+  <div class="gc-dialog-head">
+    <h2 id="fontdlg-title">فونت</h2>
+    <button class="gm-btn gm-btn--secondary gc-ic" id="fclose" type="button" aria-label="بستن"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
+  <path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"/>
+</svg></button>
+  </div>
+  <p class="gc-note">فونت‌های آماده و فونت‌هایی که خودت اضافه کرده‌ای.</p>
+  <div class="gc-fontgrid" id="fontgrid"></div>
+  <input type="file" id="ff" accept=".ttf,.otf,.woff,.woff2" multiple hidden>
+  <div class="gc-dialog-foot">
+    <button class="gm-btn gm-btn--primary" id="fontadd" type="button"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
+  <path fill-rule="evenodd" d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2"/>
+</svg><span>افزودن فونت</span></button>
+  </div>
+</dialog>
+
+<input type="file" id="fi" accept="image/*" hidden>
+<aside class="gc-install" id="install" aria-label="نصب برنامه" hidden>
+  <div class="gc-install-body">
+    <strong>GeekCanvas را مثل یک اپ نصب کن</strong>
+    <p id="install-msg">با نصب، از صفحه‌ی اصلی گوشی یا کامپیوترت باز می‌شود و بدون اینترنت هم کار می‌کند.</p>
+  </div>
+  <div class="gc-install-actions">
+    <button class="gm-btn gm-btn--primary" id="install-go" type="button" hidden>نصب</button>
+    <button class="gm-btn gm-btn--secondary" id="install-no" type="button">بعداً</button>
+  </div>
+</aside>
+
+<div id="toast" class="gc-toast" role="status" aria-live="polite"></div>
+<template id="tpl-trash"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
+  <path d="M6.5 1h3a.5.5 0 0 1 .5.5v1H6v-1a.5.5 0 0 1 .5-.5M11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3A1.5 1.5 0 0 0 5 1.5v1H1.5a.5.5 0 0 0 0 1h.538l.853 10.66A2 2 0 0 0 4.885 16h6.23a2 2 0 0 0 1.994-1.84l.853-10.66h.538a.5.5 0 0 0 0-1zm1.958 1-.846 10.58a1 1 0 0 1-.997.92h-6.23a1 1 0 0 1-.997-.92L3.042 3.5zm-7.487 1a.5.5 0 0 1 .528.47l.5 8.5a.5.5 0 0 1-.998.06L5 5.03a.5.5 0 0 1 .47-.53Zm5.058 0a.5.5 0 0 1 .47.53l-.5 8.5a.5.5 0 1 1-.998-.06l.5-8.5a.5.5 0 0 1 .528-.47M8 4.5a.5.5 0 0 1 .5.5v8.5a.5.5 0 0 1-1 0V5a.5.5 0 0 1 .5-.5"/>
+</svg></template>
+
+<noscript><p class="gc-noscript">برای استفاده از GeekCanvas باید جاوااسکریپت مرورگر روشن باشد.</p></noscript>
+
+<script src="./js/text-fonts.js"></script>
+<script src="./js/app.js"></script>
+</body>
+</html>

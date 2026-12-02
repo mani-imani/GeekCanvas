@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="2000" viewBox="0 0 1600 2000">
+  <title>نمونه‌ی بوم GeekCanvas</title>
+  <desc>پس‌زمینه‌ی نمونه با شبکه، دایره‌ها و المان‌های هندسی در رنگ‌های برند گیک‌مانی</desc>
+  <rect width="1600" height="2000" fill="#1F3A5F"/>
+
+  <g fill="none" stroke="#F4F4F0" stroke-opacity=".055" stroke-width="2">
+    <path d="M0 200H1600M0 400H1600M0 600H1600M0 800H1600M0 1000H1600M0 1200H1600M0 1400H1600M0 1600H1600M0 1800H1600"/>
+    <path d="M200 0V2000M400 0V2000M600 0V2000M800 0V2000M1000 0V2000M1200 0V2000M1400 0V2000"/>
+  </g>
+
+  <circle cx="1320" cy="360" r="470" fill="#6FCB97" fill-opacity=".18"/>
+  <circle cx="1320" cy="360" r="250" fill="none" stroke="#F4F4F0" stroke-opacity=".28" stroke-width="4"/>
+  <circle cx="1320" cy="360" r="24" fill="#6FCB97"/>
+
+  <circle cx="210" cy="1640" r="540" fill="#8DB1E0" fill-opacity=".14"/>
+  <circle cx="210" cy="1640" r="300" fill="none" stroke="#F4F4F0" stroke-opacity=".18" stroke-width="4"/>
+
+  <path d="M-120 1640C260 1440 620 1900 1020 1650C1240 1510 1460 1480 1720 1580V2060H-120Z" fill="#0E1217" fill-opacity=".24"/>
+  <path d="M-120 1720C300 1520 620 1980 1040 1720C1270 1580 1510 1560 1720 1660" fill="none" stroke="#6FCB97" stroke-opacity=".32" stroke-width="8"/>
+
+  <g transform="rotate(12 1190 1360)">
+    <rect x="920" y="1090" width="540" height="540" rx="90" fill="none" stroke="#6FCB97" stroke-opacity=".38" stroke-width="4"/>
+    <rect x="1010" y="1180" width="360" height="360" rx="56" fill="#6FCB97" fill-opacity=".08"/>
+  </g>
+
+  <path d="M160 280H560" stroke="#6FCB97" stroke-width="10" stroke-linecap="round"/>
+  <path d="M160 330H430" stroke="#F4F4F0" stroke-opacity=".30" stroke-width="6" stroke-linecap="round"/>
+  <path d="M160 362H350" stroke="#F4F4F0" stroke-opacity=".16" stroke-width="6" stroke-linecap="round"/>
+
+  <g fill="#F4F4F0" fill-opacity=".55">
+    <circle cx="820" cy="170" r="9"/>
+    <circle cx="870" cy="170" r="9"/>
+    <circle cx="920" cy="170" r="9"/>
+  </g>
+
+  <g transform="translate(110 1100)">
+    <path d="M0 0H150V150" fill="none" stroke="#F4F4F0" stroke-opacity=".28" stroke-width="6"/>
+    <path d="M0 0V-36M0 0H36" stroke="#6FCB97" stroke-width="8" stroke-linecap="round"/>
+  </g>
+
+  <g transform="translate(1260 1720)">
+    <path d="M0 0H-150V-150" fill="none" stroke="#F4F4F0" stroke-opacity=".22" stroke-width="6"/>
+    <path d="M0 0V-36M0 0H-36" stroke="#6FCB97" stroke-width="8" stroke-linecap="round"/>
+  </g>
+</svg>
