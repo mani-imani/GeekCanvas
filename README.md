@@ -24,7 +24,7 @@ GeekCanvas برای نوشتن متن روی عکس ساخته شده است. ع
 
 ### نمای اپ
 
-![نسخه‌ی روشن GeekCanvas](docs/geekcanvas-v3-light-editor.png)
+![نسخه‌ی روشن GeekCanvas](docs/geekcanvas-v1-light-editor.png)
 
 ### استفاده
 
@@ -86,8 +86,7 @@ GeekCanvas/
 │   ├── jetbrains-mono/
 │   └── display/
 ├── icons/               آیکون‌های محلی و مجوزها
-├── docs/                اسکرین‌شات‌های روشن و تیره
-└── archive/             آرشیو نسخه‌ها
+└── docs/                اسکرین‌شات‌های روشن و تیره
 ```
 
 <div dir="rtl">
@@ -104,7 +103,7 @@ GeekCanvas/
 
 Pick an image from your gallery (or drop or paste one), type text over it, and drag the text into place with a finger or the arrow keys. The canvas and the export use the image’s own dimensions; there is no fixed ratio and the image is not cropped or stretched. Set font, alignment, color, size, text-box width, corner radius, and shadow. Preset fonts open in a separate preview dialog, and you can add or later remove your own font files.
 
-![GeekCanvas dark theme](docs/geekcanvas-v3-dark-editor.png)
+![GeekCanvas dark theme](docs/geekcanvas-v1-dark-editor.png)
 
 No server, no account, no tracking, no dependencies. Settings and the last photo stay in this browser (IndexedDB) and nothing is uploaded; “Remove photo” deletes it. On desktop the canvas and inspector sit side by side. On mobile the tools become a bottom sheet so the canvas stays large. Export downloads the image on desktop and opens the share sheet on mobile.
 
@@ -156,8 +155,7 @@ GeekCanvas/
 │   ├── jetbrains-mono/
 │   └── display/
 ├── icons/               local icons and licenses
-├── docs/                light and dark screenshots
-└── archive/             version archives
+└── docs/                light and dark screenshots
 ```
 
 ### Version
